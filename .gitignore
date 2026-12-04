@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+
+# Code::Blocks generated files
+*.layout
+*.depend
+
+# Compiled files
+*.exe
+*.o
+*.a
+
+# Backup files
+*.bak
