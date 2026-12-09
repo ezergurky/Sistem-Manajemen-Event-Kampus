@@ -168,11 +168,50 @@ void deleteChild(adrParent P, string nim) {
 }
 
 adrChild findChild(adrParent P, string nim) {
+    if(P == nullptr) {
+        return nullptr;
+    }
 
+    adrChild C = P->firstPeserta;
+
+    while(C != nullptr) {
+        if(C->info.nim == nim) {
+            return C;
+        }
+
+        C = C->next;
+    }
+
+    return nullptr;
 }
 
 void printChild(adrParent P) {
+    if(P == nullptr) {
+        cout << "Event tidak ditemukan!\n";
+        return;
+    }
 
+    cout << "\n===== PESERTA EVENT: " << P->info.nama << " =====\n";
+
+    adrChild C = P->firstPeserta;
+
+    if(C == nullptr) {
+        cout << "Tidak ada peserta yang terdaftar!\n";
+        return;
+    }
+
+    int no = 1;
+
+    while(C != nullptr) {
+        cout << "\nPeserta " << no << endl;
+        cout << "NIM            : " << C->info.nim << endl;
+        cout << "Nama           : " << C->info.nama << endl;
+        cout << "Program Studi  : " << C->info.prodi << endl;
+        cout << "Tanggal Daftar : " << C->info.tanggalDaftar << endl;
+
+        no++;
+        C = C->next;
+    }
 }
 
 void printAll(List L) {
