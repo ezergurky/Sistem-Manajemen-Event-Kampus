@@ -36,11 +36,49 @@ void insertParent(List &L, adrParent P) {
 }
 
 void deleteParent(List &L, string id) {
+    adrParent P = L.first;
+    adrParent prec = nullptr;
 
+    while(P != nullptr && P->info.id != id) {
+        prec = P;
+        P = P->next;
+    }
+
+    if(P == nullptr) {
+        cout << "Event tidak ditemukan!\n";
+        return;
+    }
+
+    if(prec == nullptr) {
+        L.first = P->next;
+    } else {
+        prec->next = P->next;
+    }
+
+    adrChild C = P->firstPeserta;
+
+    while(C != nullptr) {
+        adrChild temp = C;
+        C = C->next;
+        delete temp;
+    }
+
+    delete P;
+    cout << "Event dan seluruh pesertanya berhasil dihapus!";
 }
 
 adrParent findParent(List L, string id) {
+    adrParent P = L.first;
 
+    while(P != nullptr) {
+        if(P->info.id == id) {
+            return P;
+        }
+
+        P = P->next;
+    }
+
+    return nullptr;
 }
 
 void printParent(List L) {
