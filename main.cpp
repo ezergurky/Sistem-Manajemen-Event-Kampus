@@ -1,9 +1,10 @@
 #include <iostream>
+#include "event.h"
 
 using namespace std;
 
 int main()
 {
-    cout << "Hello world!" << endl;
+
     return 0;
 }

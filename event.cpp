@@ -215,7 +215,35 @@ void printChild(adrParent P) {
 }
 
 void printAll(List L) {
+    adrParent P = L.first;
 
+    if(P == nullptr) {
+        cout << "Tidak ada data Event!\n";
+        return;
+    }
+
+    cout << "\n========================================\n";
+    cout << "       SELURUH DATA EVENT DAN PESERTA\n";
+    cout << "========================================\n";
+
+    int no = 1;
+
+    while(P != nullptr) {
+        cout << "\n----------------------------------------\n";
+        cout << "EVENT " << no << endl;
+        cout << "ID Event : " << P->info.id << endl;
+        cout << "Nama     : " << P->info.nama << endl;
+        cout << "Tanggal  : " << P->info.tanggal << endl;
+        cout << "Lokasi   : " << P->info.lokasi << endl;
+        cout << "Kuota    : " << P->info.kuota << endl;
+
+        printChild(P);
+
+        no = no + 1;
+        P = P->next;
+    }
+
+    cout << "\n========================================\n";
 }
 
 int countParticipants(adrParent P) {
