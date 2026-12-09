@@ -247,17 +247,17 @@ void printAll(List L) {
 }
 
 int countParticipants(adrParent P) {
-
+    // OTW Kink
 }
 
 bool isParticipantRegistered(adrParent P, string nim) {
-
+    // OTW Kink
 }
 
 bool registerParticipant(List &L, string id, infoChild x) {
-
+    // OTW Kink
 }
 
 void printEventStatistics(List L) {
-
+    // OTW Kink
 }
