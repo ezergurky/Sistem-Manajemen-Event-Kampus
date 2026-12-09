@@ -82,11 +82,39 @@ adrParent findParent(List L, string id) {
 }
 
 void printParent(List L) {
+    adrParent P = L.first;
 
+    cout << "\n========== DAFTAR EVENT ==========\n";
+
+    if(P == nullptr) {
+        cout << "   Tidak ada data Event!   \n";
+        cout << "======================================\n";
+        return;
+    }
+
+    int no = 1;
+
+    while(P != nullptr) {
+        cout << "\nEvent " << no << endl;
+        cout << "ID Event   : " << P->info.id << endl;
+        cout << "Nama       : " << P->info.nama << endl;
+        cout << "Tanggal    : " << P->info.tanggal << endl;
+        cout << "Lokasi     : " << P->info.lokasi << endl;
+        cout << "Kuota      : " << P->info.kuota << endl;
+
+        no = no + 1;
+        P = P->next;
+    }
+
+    cout << "\n======================================\n";
 }
 
 adrChild createChild(infoChild x) {
+    adrChild C = new elmChild;
+    C->info = x;
+    C->next = nullptr;
 
+    return C;
 }
 
 void insertChild(adrParent P, adrChild C) {
