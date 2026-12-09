@@ -2,7 +2,8 @@
 #define EVENT_H_INCLUDED
 
 #include <iostream>
-#include <string>
+
+using namespace std;
 
 struct Peserta {
     string nim;
@@ -54,5 +55,11 @@ adrChild findChild(adrParent P, string nim);
 void printChild(adrParent P);
 
 void printAll(List L);
+
+int countParticipants(adrParent P);
+bool isParticipantRegistered(adrParent P, string nim);
+bool registerParticipant(List &L, string id, infoChild x);
+
+void printEventStatistics(List L);
 
 #endif // EVENT_H_INCLUDED

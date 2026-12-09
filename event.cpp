@@ -1,0 +1,67 @@
+#include "event.h"
+
+using namespace std;
+
+void createListParent(List &L) {
+
+}
+
+adrParent createParent(infoParent x) {
+
+}
+
+void insertParent(List &L, adrParent P) {
+
+}
+
+void deleteParent(List &L, string id) {
+
+}
+
+adrParent findParent(List L, string id) {
+
+}
+
+void printParent(List L) {
+
+}
+
+adrChild createChild(infoChild x) {
+
+}
+
+void insertChild(adrParent P, adrChild C) {
+
+}
+
+void deleteChild(adrParent P, string nim) {
+
+}
+
+adrChild findChild(adrParent P, string nim) {
+
+}
+
+void printChild(adrParent P) {
+
+}
+
+void printAll(List L) {
+
+}
+
+int countParticipants(adrParent P) {
+
+}
+
+bool isParticipantRegistered(adrParent P, string nim) {
+
+}
+
+bool registerParticipant(List &L, string id, infoChild x) {
+
+}
+
+void printEventStatistics(List L) {
+
+}
