@@ -16,7 +16,23 @@ adrParent createParent(infoParent x) {
 }
 
 void insertParent(List &L, adrParent P) {
+    if(P == nullptr) {
+        return;
+    }
 
+    if(L.first == nullptr) {
+        L.first = P;
+    } else {
+        adrParent Q = L.first;
+
+        while(Q->next != nullptr) {
+            Q = Q->next;
+        }
+
+        Q->next = P;
+    }
+
+    cout << "Event berhasil ditambahkan!\n";
 }
 
 void deleteParent(List &L, string id) {
