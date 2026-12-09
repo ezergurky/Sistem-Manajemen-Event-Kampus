@@ -8,7 +8,11 @@ void createListParent(List &L) {
 }
 
 adrParent createParent(infoParent x) {
-
+    adrParent P = new elmParent;
+    P->info = x;
+    P->next = nullptr;
+    P->firstPeserta = nullptr;
+    return P;
 }
 
 void insertParent(List &L, adrParent P) {
