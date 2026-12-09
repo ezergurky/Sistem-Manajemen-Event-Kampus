@@ -1,9 +1,10 @@
 #include "event.h"
+#include <iostream>
 
 using namespace std;
 
 void createListParent(List &L) {
-
+    L.first = nullptr;
 }
 
 adrParent createParent(infoParent x) {
