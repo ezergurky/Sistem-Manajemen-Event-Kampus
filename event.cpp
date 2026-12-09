@@ -118,11 +118,53 @@ adrChild createChild(infoChild x) {
 }
 
 void insertChild(adrParent P, adrChild C) {
+    if(P == nullptr || C == nullptr) {
+        return;
+    }
 
+    if(P->firstPeserta == nullptr) {
+        P->firstPeserta = C;
+    } else {
+        adrChild Q = P->firstPeserta;
+
+        while(Q->next != nullptr) {
+            Q = Q->next;
+        }
+
+        Q->next = C;
+    }
+
+    cout << "Peserta berhasil ditambahkan!\n";
 }
 
 void deleteChild(adrParent P, string nim) {
+    if(P == nullptr) {
+        cout << "Event tidak ditemukan!\n";
+        return;
+    }
 
+    adrChild C = P->firstPeserta;
+    adrChild prec = nullptr;
+
+    while(C != nullptr && C->info.nim != nim) {
+        prec = C;
+        C = C->next;
+    }
+
+    if(C == nullptr) {
+        cout << "Peserta tidak ditemukan!\n";
+        return;
+    }
+
+    if(prec == nullptr) {
+        P->firstPeserta = C->next;
+    } else {
+        prec->next = C->next;
+    }
+
+    delete C;
+
+    cout << "Peserta berhasil dihapus!\n";
 }
 
 adrChild findChild(adrParent P, string nim) {
